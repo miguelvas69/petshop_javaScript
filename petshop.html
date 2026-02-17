@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>PET SHOPP - ESTRUTURA DE DADOS</title>
+
+	<style>
+
+
+		h2 {
+			background: blueviolet;
+			color: white;
+			text-align: center;
+		}
+
+		button {
+			background: blueviolet;
+			color: white;
+			font-size: 20px;
+			transition: 0.4s;
+		}
+
+		button:hover {
+		  background-color: #007bff; /* Azul ao passar */
+		  color: white;
+		}
+
+		body {
+			text-align: center;
+		}
+
+		table {
+			margin: 0 auto;
+		}
+
+		
+
+	</style>
+
+</head>
+<body>
+
+	
+		<h2>controle de banho</h2>
+
+		<h4	>leve o seu bixinho para um banho relaxante e divertido!</h4>
+		<h4> adicione-o a uma fila de espera, ao termino do serviço adicione-o a uma lista pronto para o seu lar!</h4>
+
+
+
+		<table cellpadding="5" cellspacing="0" width="30%" border="1">
+			<tr>
+				<td>
+					<h3>fila do banho!</h3>
+					<ul id="nome">
+
+						
+					</ul>
+				</td>
+				<td>
+					<h3>pronto pra casa!</h3>
+					<ul id="lista">
+						
+					</ul>
+				</td>
+			</tr>
+		</table>
+
+<br>
+<br>
+
+		<button onclick="inserir()">levar para o banho!</button>
+
+		<button onclick="listar()">pronto para casa!</button>
+
+
+
+	<script type="text/javascript">
+
+		let animais = [];
+		let casa = [];
+
+		let topo = animais.length - 1;
+
+		function inserir() {
+			let nome = prompt("nome do animal? ")
+
+			animais.unshift(nome);
+
+			topo = animais.length - 1;
+
+			atualizaTela();
+			}
+
+		function listar() {
+		    if (animais.length > 0){
+		        let animalP = animais.pop();
+
+		        let listaHTML = document.getElementById('lista'); 
+		        
+		        let li = document.createElement("li"); 
+		        
+		        li.innerHTML = animalP;
+		        
+		        listaHTML.appendChild(li);
+
+		        atualizaTela();
+		    }
+		}
+
+		function atualizaTela (){
+				let nomeTeg = document.getElementById ("nome");
+
+				nomeTeg.innerHTML = "";
+
+				for (let i = animais.length - 1; i >= 0; i--){
+
+					nomeTeg.innerHTML += "<li>" + animais[i] + "</li>";
+				}
+			}
+	</script>
+</body>
+</html>
